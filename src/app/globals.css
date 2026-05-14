@@ -6,7 +6,7 @@
 
 @theme inline {
   /* Цвета фона/текста */
-  --color-background: oklch(1 0 0);
+  --color-background: oklch(0 0 0);
   --color-foreground: oklch(0 0 93);
 
   --color-card: oklch(1 0 0);
@@ -34,14 +34,12 @@
   --color-input: oklch(0.922 0 0);
   --color-ring: oklch(0.708 0 0);
 
-  --color-white-text: oklch(1 0 0);
-
   /* Скругления */
   --radius-lg: 0.75rem;
   --radius-md: calc(var(--radius-lg) - 2px);
   --radius-sm: calc(var(--radius-lg) - 4px);
 
-  /* Сайдбар */
+  /* Сайдбар (не используется, но для совместимости) */
   --color-sidebar: oklch(0.985 0 0);
   --color-sidebar-foreground: oklch(0.145 0 0);
   --color-sidebar-primary: oklch(0.205 0 0);
@@ -52,7 +50,6 @@
   --color-sidebar-ring: oklch(0.708 0 0);
 }
 
-/* Базовые стили */
 @layer base {
 
   *,
@@ -63,38 +60,36 @@
 
   body {
     @apply bg-background text-foreground;
-    background-image: radial-gradient(ellipse at 50% 0%, hsl(0 0% 10%) 45%, transparent 60%);
-    background-attachment: fixed;
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   }
 }
 
-/* Темная тема (переопределение переменных) */
+/* Тёмная тема (переопределение переменных) */
 .dark {
-  --color-background: oklch(0.145 0 0);
-  --color-foreground: oklch(0.985 0 0);
-  --color-card: oklch(0.205 0 0);
-  --color-card-foreground: oklch(0.985 0 0);
-  --color-popover: oklch(0.205 0 0);
-  --color-popover-foreground: oklch(0.985 0 0);
-  --color-primary: oklch(0.922 0 0);
-  --color-primary-foreground: oklch(0.205 0 0);
-  --color-secondary: oklch(0.269 0 0);
-  --color-secondary-foreground: oklch(0.985 0 0);
-  --color-muted: oklch(0.269 0 0);
-  --color-muted-foreground: oklch(0.708 0 0);
-  --color-accent: oklch(0.269 0 0);
-  --color-accent-foreground: oklch(0.985 0 0);
-  --color-destructive: oklch(0.704 0.191 22.216);
-  --color-border: oklch(1 0 0 / 10%);
-  --color-input: oklch(1 0 0 / 15%);
-  --color-ring: oklch(0.556 0 0);
+  --color-background: oklch(0.12 0 0);
+  --color-foreground: oklch(0.98 0 0);
+  --color-card: oklch(1 0 0);
+  /* белый фон карточек */
+  --color-card-foreground: oklch(0.2 0 0);
+  /* чёрный текст внутри */
+  --color-popover: oklch(1 0 0);
+  --color-popover-foreground: oklch(0.2 0 0);
+  --color-primary: oklch(0.2 0 0);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-secondary: oklch(0.96 0 0);
+  --color-secondary-foreground: oklch(0.2 0 0);
+  --color-muted: oklch(0.97 0 0);
+  --color-muted-foreground: oklch(0.4 0 0);
+  --color-accent: oklch(0.95 0 0);
+  --color-accent-foreground: oklch(0.2 0 0);
+  --color-destructive: oklch(0.6 0.2 25);
+  --color-border: oklch(0.85 0 0);
+  --color-input: oklch(0.9 0 0);
+  --color-ring: oklch(0.6 0 0);
+}
 
-  --color-sidebar: oklch(0.205 0 0);
-  --color-sidebar-foreground: oklch(0.985 0 0);
-  --color-sidebar-primary: oklch(0.488 0.243 264.376);
-  --color-sidebar-primary-foreground: oklch(0.985 0 0);
-  --color-sidebar-accent: oklch(0.269 0 0);
-  --color-sidebar-accent-foreground: oklch(0.985 0 0);
-  --color-sidebar-border: oklch(1 0 0 / 10%);
-  --color-sidebar-ring: oklch(0.556 0 0);
+/* Вспомогательный класс для белого текста на тёмном фоне (опционально) */
+.text-on-dark {
+  color: white !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }

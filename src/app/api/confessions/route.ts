@@ -8,6 +8,7 @@ const schema = z.object({
     nonce: z.string().optional(),
     content: z.string().optional(),
     traumaType: z.string().optional(),
+    authorName: z.string().optional(),
 });
 
 export async function POST(req: NextRequest) {
@@ -25,6 +26,7 @@ export async function POST(req: NextRequest) {
             nonce: body.nonce,
             trauma_type: body.traumaType,
             session_id: sid,
+            author_name: body.authorName || null,
         });
         if (error) throw error;
     } else {
@@ -32,6 +34,7 @@ export async function POST(req: NextRequest) {
         const { error } = await supabase.from('shared_stories').insert({
             content: body.content,
             trauma_type: body.traumaType,
+            author_name: body.authorName || null,
         });
         if (error) throw error;
     }

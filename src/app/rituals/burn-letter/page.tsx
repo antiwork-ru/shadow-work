@@ -24,22 +24,31 @@ export default function BurnLetterPage() {
 
     if (done) {
         return (
-            <div className="container max-w-2xl py-10 text-center text-white-text">
+            <div className="max-w-2xl mx-auto px-4 py-12 text-center text-white">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6 }}
                 >
-                    <h2 className="text-2xl font-bold ">Письмо обратилось в пепел</h2>
-                    <p className="text-muted-foreground mt-2 text-white-text">
-                        Всё, что вы написали, исчезло. Оставьте эту боль здесь и сделайте вдох.
+                    <h2 className="text-2xl font-bold">Письмо обратилось в пепел</h2>
+                    <p className="text-gray-300 mt-2">
+                        Всё, что вы написали, исчезло. Оставьте эту боль здесь и наконец выдохните.
                     </p>
                     <div className="mt-6 flex justify-center gap-4">
-                        <Button variant="outline" onClick={() => setDone(false)}>
+                        <Button
+                            variant="outline"
+                            onClick={() => setDone(false)}
+                            className="border-white/20 bg-white/5 text-white hover:bg-white/10 transition-colors"
+                        >
                             Написать ещё
                         </Button>
                         <Link href="/rituals">
-                            <Button variant="ghost">К другим ритуалам</Button>
+                            <Button
+                                variant="ghost"
+                                className="text-gray-300 hover:text-white hover:bg-white/5 transition-colors"
+                            >
+                                К другим ритуалам
+                            </Button>
                         </Link>
                     </div>
                 </motion.div>
@@ -48,11 +57,11 @@ export default function BurnLetterPage() {
     }
 
     return (
-        <div className="container max-w-2xl py-10">
-            <Card className="border-border/40">
+        <div className="max-w-2xl mx-auto px-4 py-12">
+            <Card className="bg-black/20 backdrop-blur-md border border-white/30 text-white shadow-xl">
                 <CardHeader>
-                    <CardTitle>Письмо обидчику</CardTitle>
-                    <CardDescription>
+                    <CardTitle className="text-white">Письмо обидчику</CardTitle>
+                    <CardDescription className="text-gray-400">
                         Выскажите всё, что накипело. Это письмо никто никогда не прочтёт.
                     </CardDescription>
                 </CardHeader>
@@ -96,7 +105,7 @@ export default function BurnLetterPage() {
                         </AnimatePresence>
                         <Textarea
                             placeholder="Дорогой(ая) ..., я хочу сказать тебе..."
-                            className="min-h-[200px]"
+                            className="min-h-[200px] bg-black/40 border-white/20 text-white placeholder:text-gray-400 focus-visible:ring-white/30"
                             value={letter}
                             onChange={(e) => setLetter(e.target.value)}
                             disabled={isBurning}
@@ -104,12 +113,12 @@ export default function BurnLetterPage() {
                     </div>
                     <Button
                         onClick={handleBurn}
-                        className="w-full mt-4"
+                        className="w-full mt-4 bg-red-600/80 hover:bg-red-500/80 text-white transition-colors"
                         disabled={!letter.trim() || isBurning}
                     >
                         {isBurning ? "Горит..." : "Сжечь письмо"}
                     </Button>
-                    <p className="text-xs text-muted-foreground mt-2">
+                    <p className="text-xs text-gray-400 mt-2">
                         После нажатия письмо исчезнет навсегда. Никакие данные не сохраняются.
                     </p>
                 </CardContent>
