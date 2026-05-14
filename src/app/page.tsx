@@ -18,7 +18,7 @@ export default function Home() {
       >
         <div className="flex max-w-[980px] flex-col items-start gap-2">
           <h1 className="text-2xl font-extrabold leading-tight tracking-tighter sm:text-3xl md:text-5xl text-white drop-shadow-lg">
-            Здесь ваша боль станет тише
+            Здесь ваша боль будет услышана
           </h1>
           <p className="max-w-[700px] text-base text-white/90 drop-shadow sm:text-lg">
             Анонимное пространство для тех, кого ранила работа. Расскажите о несправедливости, обесценивании, газлайтинге — и узнайте, что вы не одиноки.
