@@ -1,36 +1,21 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🕳️ shadow-work
 
-## Getting Started
+**Анонимное пространство для исцеления от трудовых травм**
 
-First, run the development server:
+Shadow-work — это веб-приложение, созданное, чтобы дать голос тем, кто столкнулся с несправедливостью, обесцениванием или газлайтингом на работе. Здесь вы можете анонимно поделиться своей историей, найти поддержку в переживаниях других и совершить символический ритуал отпускания.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## ✨ Основные возможности
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+*   **📝 Анонимная исповедь**: Поделитесь своей историей без страха быть узнанным. Текст можно отправить в общий доступ или сохранить в приватном, зашифрованном виде.
+*   **🧠 Автоматическая классификация**: ИИ-модель (через `@huggingface/inference`) анализирует текст исповеди и определяет тип пережитой травмы, помогая лучше осознать и сформулировать свой опыт.
+*   **🤝 Круг поддержки**: Просматривайте анонимные истории других пользователей и отправляйте «объятия», чтобы показать свою поддержку. Счетчик объятий обновляется в реальном времени, а ваши реакции сохраняются в браузере, чтобы вы случайно не поддержали одну историю дважды.
+*   **🪄 Ритуалы отпускания**: Символические действия (например, виртуальное сожжение контракта), которые помогают прожить и отпустить негативные эмоции.
+*   **🔒 Приватность и шифрование**: Приватные исповеди шифруются на вашей стороне с помощью `@noble/ciphers` и `tweetnacl`, а ключ шифрования хранится только в вашей сессии. Мы никого не спрашиваем, кто вы — всё, что вы рассказываете, остаётся тайной.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🛠️ Технологический стек
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+*   **Frontend**: React 19, Next.js 16 (App Router).
+*   **Styling**: Tailwind CSS, компоненты из библиотеки shadcn/ui.
+*   **Backend & Database**: API-маршруты Next.js (serverless-функции), база данных и аутентификация на базе Supabase.
+*   **AI Integration**: Инференс-модели через API Hugging Face (`@huggingface/inference`).
+*   **Cryptography**: Шифрование на стороне клиента (`@noble/ciphers`, `@scure/base`, `tweetnacl`).
